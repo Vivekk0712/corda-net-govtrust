@@ -1,0 +1,56 @@
+# Gradle
+.gradle/
+**/build/
+!src/**/build/
+
+# Ignore Gradle GUI config
+gradle-app.setting
+
+# Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
+!gradle-wrapper.jar
+
+# Cache of project
+.gradletasknamecache
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# Mac
+.DS_Store
+
+# Logs
+*.log
+
+# Corda / Java specific
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Ensure gradle-wrapper.jar is NOT ignored
+!govtrust-cordapp/gradle/wrapper/gradle-wrapper.jar
+!gradle-wrapper.jar
+
+# Local nodes generated during testing/running
+nodes/
+govtrust-cordapp/build/
+govtrust-cordapp/clients/build/
+govtrust-cordapp/contracts/build/
+govtrust-cordapp/workflows/build/
+
+# Node info and network parameters
+network-parameters
+node-info*

@@ -1,0 +1,41 @@
+apply plugin: 'org.springframework.boot'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+dependencies {
+    // Spring Boot
+    implementation "org.springframework.boot:spring-boot-starter-web:$spring_boot_version"
+
+    // Corda RPC client — to talk to Corda nodes
+    implementation "$corda_release_group:corda-rpc:$corda_release_version"
+    implementation "$corda_core_release_group:corda-core:$corda_core_release_version"
+
+    // Project modules (for FundState class reference via RPC)
+    implementation project(':contracts')
+    implementation project(':workflows')
+
+    // Jackson for JSON serialization
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.0'
+
+    // Logging
+    implementation "org.slf4j:slf4j-api:$slf4j_version"
+}
+
+springBoot {
+    mainClass = 'com.govtrust.server.GovTrustServerApplication'
+}
+
+// Custom task to run the server
+task runGovTrustServer(type: JavaExec, dependsOn: assemble) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.govtrust.server.GovTrustServerApplication'
+    jvmArgs = ['--add-opens', 'java.base/java.time=ALL-UNNAMED',
+               '--add-opens', 'java.base/java.io=ALL-UNNAMED',
+               '--add-opens', 'java.base/java.util=ALL-UNNAMED',
+               '--add-opens', 'java.base/java.lang=ALL-UNNAMED',
+               '--add-opens', 'java.base/java.nio=ALL-UNNAMED',
+               '--add-opens', 'java.base/java.net=ALL-UNNAMED']
+}
