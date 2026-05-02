@@ -1,13 +1,19 @@
 package com.govtrust.server.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 /**
  * Webhook payload sent to the Python AI Orchestrator (Role-2's FastAPI).
  * Matches the Golden JSON Contract defined in the PRD.
  */
 public class TransactionPayload {
 
+    @JsonProperty("transaction_id")
     private String transactionId;
+    @JsonProperty("sender_id")
     private String senderId;
+    
+    @JsonProperty("receiver_id")
     private String receiverId;
     private long amount;
     private String category;
